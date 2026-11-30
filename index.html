@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOLDE · Carnes de especialidad</title>
+<meta name="description" content="Cortes de novillo y cerdo, achuras y todo para el asado, envasados al vacío. Armá tu pedido y mandalo por WhatsApp: elegís el día y te lo llevamos. Envíos a CABA y GBA.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MOLDE · Carnes de especialidad">
+<meta property="og:description" content="Armá tu pedido y mandalo por WhatsApp: elegís el día y te lo llevamos. Envíos a CABA y GBA.">
+<meta property="og:image" content="assets/img/og-molde.jpg">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/molde.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "MOLDE",
+  "description": "Carnes de especialidad. Cortes de novillo y cerdo, achuras y complementos para el asado, envasados al vacío, con entrega a domicilio.",
+  "telephone": "+54 9 11 7063-3850",
+  "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires"],
+  "sameAs": ["https://www.instagram.com/molde.carnes/"]
+}
+</script>
+</head>
+<body>
+
+<a class="saltar" href="#cortes">Ir a la carta</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="cabecera__in">
+    <a class="cabecera__logo" href="#inicio" aria-label="MOLDE, ir al inicio">
+      <img src="assets/img/logo-blanco.png" alt="MOLDE · Carnes de especialidad" width="900" height="345">
+    </a>
+    <nav class="cabecera__nav" aria-label="Secciones">
+      <a href="#cortes">La carta</a>
+      <a href="#vacio">Al vacío</a>
+      <a href="#como">Cómo pedir</a>
+      <a href="#cuanto">¿Para cuántos?</a>
+    </nav>
+    <button class="boton boton--linea cabecera__pedido" type="button" data-abrir-pedido>
+      Tu pedido <span class="contador" data-contador hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__in">
+      <div class="hero__texto">
+        <h1 class="hero__titulo">Carnes de especialidad</h1>
+        <p class="hero__bajada">Armá tu pedido acá y mandalo por WhatsApp. Elegís el día y te lo llevamos, envasado al vacío.</p>
+        <div class="hero__acciones">
+          <a class="boton boton--dorado" href="#cortes">Armar mi pedido</a>
+          <a class="boton boton--linea" data-wa-simple href="https://wa.me/5491170633850" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escribinos
+          </a>
+        </div>
+        <ul class="hero__datos">
+          <li><span class="rotulo rotulo--suelto">Al vacío</span>Conserva el jugo y el sabor</li>
+          <li><span class="rotulo rotulo--suelto">Vos elegís</span>El día de la entrega</li>
+          <li><span class="rotulo rotulo--suelto">Envíos</span>CABA y GBA</li>
+        </ul>
+      </div>
+      <figure class="hero__video">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/fuego.webp" aria-label="Asado de tira en la parrilla y corte en la tabla">
+          <source src="assets/video/fuego.mp4" type="video/mp4">
+        </video>
+        <figcaption>Del fuego a la tabla</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LA CARTA -->
+  <section class="seccion carta" id="cortes" aria-labelledby="carta-titulo">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <div>
+          <h2 id="carta-titulo">La carta</h2>
+        </div>
+        <p class="seccion__bajada">Sumá lo que quieras al pedido. Los pesos son aproximados: por WhatsApp te confirmamos el peso de cada pieza, el precio y la disponibilidad.</p>
+      </div>
+
+      <div class="pestanas" role="tablist" aria-label="Categorías" data-pestanas></div>
+
+      <div class="carta__cuerpo">
+        <figure class="carta__foto" aria-hidden="true">
+          <img data-carta-img-a alt="" src="assets/img/parrilla-800.webp">
+          <img data-carta-img-b alt="" src="assets/img/parrilla-800.webp" class="oculta">
+          <figcaption data-carta-pie>Novillo</figcaption>
+        </figure>
+        <ul class="carta__lista" data-lista role="tabpanel" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AL VACÍO -->
+  <section class="seccion vacio" id="vacio" aria-labelledby="vacio-titulo">
+    <div class="envoltura vacio__in">
+      <figure class="vacio__video">
+        <video autoplay muted loop playsinline preload="none" poster="assets/video/marmoleo.webp" aria-label="Asado con hueso marmolado, envasado al vacío">
+          <source src="assets/video/marmoleo.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <div class="vacio__texto">
+        <h2 id="vacio-titulo">Al vacío</h2>
+        <p>Envasada al vacío, la carne no se oxida ni se reseca: guarda su jugo y su sabor hasta que la cocinás.</p>
+        <dl class="ficha">
+          <div>
+            <dt class="rotulo rotulo--suelto">Las vetas son sabor</dt>
+            <dd>Ese dibujo blanco es grasa entre las fibras. En el fuego se derrite y deja la carne más jugosa.</dd>
+          </div>
+          <div>
+            <dt class="rotulo rotulo--suelto">Al abrir el envase</dt>
+            <dd>Es normal que el color sea más oscuro: sin aire, la carne no se oxida. Recupera su rojo en unos minutos.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIR (placa crema) -->
+  <section class="seccion como" id="como" aria-labelledby="como-titulo">
+    <div class="envoltura como__in">
+      <div class="como__texto">
+        <h2 id="como-titulo">Así se pide</h2>
+        <ol class="pasos">
+          <li>
+            <span class="pasos__n">1</span>
+            <div><h3>Armá tu pedido</h3><p>Elegí cortes y cantidades en la carta, o escribinos directo y contanos qué necesitás y para cuántos.</p></div>
+          </li>
+          <li>
+            <span class="pasos__n">2</span>
+            <div><h3>Mandalo por WhatsApp</h3><p>Te llega armado al 11 7063 3850. Te confirmamos precio, pesos y disponibilidad.</p></div>
+          </li>
+          <li>
+            <span class="pasos__n">3</span>
+            <div><h3>Te lo llevamos</h3><p>Elegís el día y lo recibís en tu casa, envasado al vacío. Envíos a CABA y GBA.</p></div>
+          </li>
+        </ol>
+        <a class="boton boton--negro" href="#cortes">Empezar mi pedido</a>
+      </div>
+      <figure class="como__foto">
+        <img src="assets/img/entrega-800.webp" srcset="assets/img/entrega-800.webp 800w, assets/img/entrega-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw" alt="Entrega de un pedido MOLDE en la puerta de una casa" loading="lazy" width="800" height="1004">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ¿PARA CUÁNTOS? -->
+  <section class="seccion cuanto" id="cuanto" aria-labelledby="cuanto-titulo">
+    <div class="envoltura cuanto__in">
+      <div class="cuanto__texto">
+        <h2 id="cuanto-titulo">¿Para cuántos?</h2>
+        <p>La cuenta de siempre: entre 400 y 500 g de carne por persona. Para la previa, sumá chorizo, morcilla y provoletas.</p>
+      </div>
+      <div class="calculadora" aria-live="polite">
+        <div class="calculadora__fila">
+          <label for="personas" class="rotulo rotulo--suelto">Personas</label>
+          <div class="paso paso--grande">
+            <button type="button" data-personas="-1" aria-label="Una persona menos">−</button>
+            <input id="personas" type="number" inputmode="numeric" min="1" max="60" value="6">
+            <button type="button" data-personas="1" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <p class="calculadora__cifra"><span data-kg>2,4 a 3</span> <small>kg de carne</small></p>
+        <p class="calculadora__nota">Repartilos en dos o tres cortes. Si tenés dudas, escribinos y lo armamos con vos.</p>
+        <a class="boton boton--dorado" href="#cortes">Elegir los cortes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO EL ASADO -->
+  <section class="banda" aria-labelledby="banda-titulo">
+    <img class="banda__foto" src="assets/img/pileta-1600.webp" srcset="assets/img/pileta-800.webp 800w, assets/img/pileta-1600.webp 1600w" sizes="100vw" alt="Bandeja con cortes, provoleta, chorizos y morcillas junto a una pileta" loading="lazy" width="1600" height="1067">
+    <div class="envoltura banda__in">
+      <h2 id="banda-titulo">Todo el asado, <em>en un solo pedido.</em></h2>
+      <p>Cortes de novillo y de cerdo, achuras, chorizo, morcilla y provoletas, hasta el carbón y las maderitas.</p>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="seccion galeria" aria-labelledby="galeria-titulo">
+    <div class="envoltura">
+      <div class="seccion__cabeza">
+        <div>
+          <h2 id="galeria-titulo">Seguinos en Instagram</h2>
+        </div>
+        <a class="enlace" href="https://www.instagram.com/molde.carnes/" target="_blank" rel="noopener">@molde.carnes</a>
+      </div>
+      <div class="galeria__grilla">
+        <img src="assets/img/tabla-800.webp" alt="Asado de tira trinchado sobre una tabla" loading="lazy" width="800" height="533">
+        <img src="assets/img/entrana_trinche-800.webp" alt="Entraña recién salida de la parrilla, en el trinche" loading="lazy" width="800" height="533">
+        <img src="assets/img/asador-800.webp" alt="Asador con delantal de MOLDE cortando en la tabla" loading="lazy" width="800" height="533">
+        <img src="assets/img/fuego-800.webp" alt="Leña encendida en la parrilla" loading="lazy" width="800" height="533">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CIERRE -->
+<footer class="cierre">
+  <div class="envoltura cierre__in">
+    <img class="cierre__logo" src="assets/img/logo-dorado.png" alt="MOLDE · Carnes de especialidad" width="900" height="345" loading="lazy">
+    <span class="filete" aria-hidden="true"></span>
+    <p class="cierre__cta">Escribinos, elegís el día y te lo llevamos.</p>
+    <a class="cierre__wa" data-wa-simple href="https://wa.me/5491170633850" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>11 7063 3850
+    </a>
+    <p class="cierre__pie">
+      <a href="https://www.instagram.com/molde.carnes/" target="_blank" rel="noopener">@molde.carnes</a>
+      <span aria-hidden="true">·</span> Envíos a CABA y GBA
+    </p>
+    <p class="cierre__legal">© <span data-anio>2026</span> MOLDE · Carnes de especialidad</p>
+  </div>
+</footer>
+
+<!-- BARRA DEL PEDIDO (aparece con el primer corte) -->
+<div class="barra" data-barra hidden>
+  <button type="button" class="barra__boton" data-abrir-pedido>
+    <span><span class="rotulo rotulo--suelto">Tu pedido</span> <span data-resumen>1 corte</span></span>
+    <span class="barra__ir">Revisar y enviar →</span>
+  </button>
+</div>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="flotante" data-wa-simple href="https://wa.me/5491170633850" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- PANEL DEL PEDIDO -->
+<div class="velo" data-velo hidden></div>
+<aside class="panel" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo" data-panel hidden>
+  <div class="panel__cabeza">
+    <div>
+      <h2 id="pedido-titulo">Tu pedido</h2>
+    </div>
+    <button type="button" class="panel__cerrar" data-cerrar-pedido aria-label="Cerrar el pedido">×</button>
+  </div>
+
+  <div class="panel__cuerpo">
+    <ul class="panel__lista" data-panel-lista></ul>
+    <div class="panel__vacio" data-panel-vacio>
+      <p>Todavía no sumaste cortes.</p>
+      <a class="enlace" href="#cortes" data-cerrar-pedido>Ir a la carta</a>
+    </div>
+
+    <form class="datos" data-form novalidate>
+      <p class="rotulo rotulo--suelto">Para coordinar la entrega <span class="opcional">(opcional)</span></p>
+      <label for="d-nombre">Nombre</label>
+      <input id="d-nombre" name="nombre" autocomplete="name" placeholder="Cómo te llamás">
+      <label for="d-zona">Barrio o localidad</label>
+      <input id="d-zona" name="zona" autocomplete="address-level2" placeholder="Ej.: Nordelta, Belgrano">
+      <label for="d-dia">Día que te queda cómodo</label>
+      <input id="d-dia" name="dia" placeholder="Ej.: sábado a la mañana">
+      <label for="d-nota">Aclaraciones</label>
+      <textarea id="d-nota" name="nota" rows="2" placeholder="Ej.: el vacío en dos piezas"></textarea>
+    </form>
+  </div>
+
+  <div class="panel__pie">
+    <a class="boton boton--wa" data-enviar href="https://wa.me/5491170633850" target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp
+    </a>
+    <p class="panel__nota">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.</p>
+    <button type="button" class="enlace enlace--chico" data-vaciar>Vaciar el pedido</button>
+  </div>
+</aside>
+
+<div class="aviso" data-aviso role="status" aria-live="polite" hidden></div>
+
+<!-- ÍCONOS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29Z"/>
+  </symbol>
+</svg>
+
+<script src="assets/js/catalogo.js"></script>
+<script src="assets/js/pedido.js"></script>
+</body>
+</html>
