@@ -245,6 +245,7 @@ p { margin: 0; }
 .origen { border-top: 1px solid var(--linea); }
 .origen__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .origen__texto { min-width: 0; }
+.origen__logo { width: clamp(130px, 12vw, 176px); height: auto; margin-bottom: 2.2rem; }
 .origen__bajada { margin-top: 1.6rem; max-width: 48ch; color: var(--texto-2); font-size: 1.12rem; }
 .origen__foto { margin: 0; }
 .origen__foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); }
