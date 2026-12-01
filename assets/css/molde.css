@@ -457,3 +457,6 @@ body.con-pedido .flotante { bottom: calc(96px + env(safe-area-inset-bottom, 0px)
 .ficha--tres dt { display: block; }
 .ficha__zoom { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); margin-bottom: 1.2rem; }
 .ficha--tres .rotulo { display: block; border-top: 2px solid var(--dorado); padding-top: 1.1rem; }
+
+/* ---------- frigorífico: logo de Urien Loza centrado y grande ---------- */
+.origen__logo { grid-column: 1 / -1; justify-self: center; width: clamp(190px, 22vw, 263px); margin: 0 0 clamp(.5rem, 2vw, 1.5rem); }
