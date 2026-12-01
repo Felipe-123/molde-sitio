@@ -451,3 +451,9 @@ body.con-pedido .flotante { bottom: calc(96px + env(safe-area-inset-bottom, 0px)
   .cabecera__pedido-txt, .barra__boton .rotulo { display: none; }
   .cabecera__pedido { padding: 0 .9rem; }
 }
+
+/* ---------- frigorífico: detalle de la etiqueta arriba de cada dato ---------- */
+.ficha--tres > div { border-top: 0; padding-top: 0; }
+.ficha--tres dt { display: block; }
+.ficha__zoom { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radio); margin-bottom: 1.2rem; }
+.ficha--tres .rotulo { display: block; border-top: 2px solid var(--dorado); padding-top: 1.1rem; }
