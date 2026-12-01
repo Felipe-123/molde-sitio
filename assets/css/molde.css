@@ -419,3 +419,35 @@ body.con-pedido .flotante { bottom: calc(96px + env(safe-area-inset-bottom, 0px)
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
 }
+
+/* ---------- v4: portada limpia, carrito, pagos y redes ---------- */
+.hero__titulo { color: var(--blanco); }
+.hero__acciones { margin-top: 2.6rem; }
+.cabecera__pedido { gap: .55rem; }
+.barra__boton > span:first-child { display: inline-flex; align-items: center; gap: .55rem; }
+.barra__boton .ico { width: 22px; height: 22px; }
+
+.pagos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; }
+.pagos li { display: inline-flex; align-items: center; gap: .55rem; font: 500 .95rem/1.2 var(--f-texto); }
+.pagos svg { width: 26px; height: 26px; flex: none; }
+.pagos--chico { justify-content: center; gap: .5rem 1.1rem; }
+.pagos--chico li { font-size: .78rem; color: var(--texto-2); }
+.pagos--chico svg { width: 20px; height: 20px; color: var(--dorado); }
+.como__pago { margin: -1rem 0 2.4rem; display: grid; gap: .9rem; }
+.como__pago .pagos svg { color: var(--dorado-oscuro); }
+.cierre__pago { margin-top: 1.8rem; }
+.cierre__pago .pagos { justify-content: center; color: var(--texto-2); }
+.cierre__pago .pagos svg { color: var(--dorado); }
+
+.redes { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; justify-content: center; gap: .9rem; }
+.redes a {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--linea); color: var(--dorado); transition: border-color .2s, background-color .2s, color .2s;
+}
+.redes a:hover { background: var(--dorado); color: var(--negro); border-color: var(--dorado); }
+.redes svg { width: 22px; height: 22px; }
+.cierre__pie { margin-top: 1.2rem; }
+@media (max-width: 560px) {
+  .cabecera__pedido-txt, .barra__boton .rotulo { display: none; }
+  .cabecera__pedido { padding: 0 .9rem; }
+}

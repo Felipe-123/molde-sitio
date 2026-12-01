@@ -90,7 +90,7 @@
   function controlCantidad(p, enPanel) {
     var n = pedido[p.id];
     if (!n) {
-      return '<button type="button" class="sumar" data-sumar="' + p.id + '" aria-label="Sumar ' + p.nombre + ' al pedido">Sumar</button>';
+      return '<button type="button" class="sumar" data-sumar="' + p.id + '" aria-label="Sumar ' + p.nombre + ' al carrito">Sumar</button>';
     }
     return '<div class="paso" role="group" aria-label="Cantidad de ' + p.nombre + '">' +
       '<button type="button" data-menos="' + p.id + '" aria-label="Menos ' + p.nombre + '">−</button>' +
@@ -144,7 +144,7 @@
     if (t.hasAttribute("data-sumar")) {
       var id = t.getAttribute("data-sumar");
       cambiar(id, 1);
-      avisar(porId[id].nombre + " sumado al pedido");
+      avisar("Sumaste " + porId[id].nombre.toLowerCase() + " al carrito");
       var nuevo = $('[data-item="' + id + '"] [data-mas]');
       if (nuevo) nuevo.focus();
     } else if (t.hasAttribute("data-mas")) {
@@ -219,7 +219,7 @@
     }
   });
   $("[data-vaciar]").addEventListener("click", function () {
-    pedido = {}; guardar(); actualizarTodo(); avisar("Pedido vacío");
+    pedido = {}; guardar(); actualizarTodo(); avisar("Carrito vacío");
   });
 
   function pintarPanel() {
@@ -287,6 +287,13 @@
   var marcar = function () { cab.classList.toggle("con-borde", window.scrollY > 10); };
   window.addEventListener("scroll", marcar, { passive: true }); marcar();
   $("[data-anio]").textContent = new Date().getFullYear();
+  // redes: se muestran solo las que tienen dirección en catalogo.js
+  Object.keys(M.redes || {}).forEach(function (red) {
+    var el = $('[data-red="' + red + '"]');
+    if (!el) return;
+    if (M.redes[red]) { el.href = M.redes[red]; el.closest("li").hidden = false; }
+    else el.closest("li").hidden = true;
+  });
   $$("[data-mes-lista]").forEach(function (el) { el.textContent = M.lista; });
 
   // los videos se pausan fuera de pantalla (ahorra batería en el celu)

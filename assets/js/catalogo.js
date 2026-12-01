@@ -9,6 +9,12 @@ window.MOLDE = {
   whatsapp: "5491170633850",          // formato internacional, sin + ni espacios
   whatsappVisible: "11 7063 3850",
   instagram: "molde.carnes",
+  // redes del cierre: poner la dirección completa para que aparezca el logo (null = oculto)
+  redes: {
+    instagram: "https://www.instagram.com/molde.carnes/",
+    youtube: null,
+    tiktok: null
+  },
   lista: "noviembre 2026",
 
   categorias: [
