@@ -30,6 +30,11 @@
     if (p.unidad === "kg") return nf.format(n) + " kg";
     return n + " " + (n === 1 ? p.unidad : PLURAL[p.unidad] || p.unidad);
   }
+  var pesos = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+  function plata(n) { return "$" + pesos.format(Math.round(n)); }
+  function subtotal(id) { var p = porId[id]; return p.precio ? p.precio * (pedido[id] || 0) : 0; }
+  function total() { return Object.keys(pedido).reduce(function (t, id) { return t + subtotal(id); }, 0); }
+  function porUnidad(p) { return p.unidad === "kg" ? "/kg" : "/" + p.unidad; }
   function img(nombre, ancho) { return "assets/img/" + nombre + "-" + (ancho || 800) + ".webp"; }
 
   /* ---------- carta ---------- */
@@ -90,7 +95,8 @@
     return '<div class="paso" role="group" aria-label="Cantidad de ' + p.nombre + '">' +
       '<button type="button" data-menos="' + p.id + '" aria-label="Menos ' + p.nombre + '">−</button>' +
       '<output aria-live="polite">' + cantidad(p, n) + '</output>' +
-      '<button type="button" data-mas="' + p.id + '" aria-label="Más ' + p.nombre + '">+</button></div>';
+      '<button type="button" data-mas="' + p.id + '" aria-label="Más ' + p.nombre + '">+</button></div>' +
+      (p.precio ? '<span class="subtotal" title="Estimado según el peso elegido">≈ ' + plata(subtotal(p.id)) + '</span>' : '');
   }
 
   function pintarLista() {
@@ -100,8 +106,11 @@
         ? '<img class="item__mini" src="' + img(p.foto) + '" alt="" loading="lazy" width="56" height="56">'
         : '<span class="item__mini item__mini--marca" aria-hidden="true"><img src="assets/img/isotipo-dorado.png" alt=""></span>';
       html += '<li class="item" data-item="' + p.id + '">' + mini +
-        '<div><div class="item__nombre">' + p.nombre + '</div><div class="item__detalle">' + p.detalle +
-        ' · por ' + (p.unidad === "kg" ? "kg" : p.unidad) + '</div></div>' +
+        '<div><div class="item__nombre">' + p.nombre +
+        (p.etiqueta ? ' <span class="insignia">' + p.etiqueta + '</span>' : '') + '</div>' +
+        '<div class="item__detalle">' + p.detalle + '</div>' +
+        (p.precio ? '<div class="item__precio">' + plata(p.precio) + ' <small>' + porUnidad(p) + '</small></div>' : '') +
+        '</div>' +
         '<div class="item__accion">' + controlCantidad(p) + '</div></li>';
     });
     lista.innerHTML = html;
@@ -155,14 +164,18 @@
   function mensaje() {
     var ids = Object.keys(pedido);
     var l = ["Hola MOLDE, quiero hacer este pedido:", ""];
-    ids.forEach(function (id) { l.push("• " + porId[id].nombre + ": " + cantidad(porId[id], pedido[id])); });
+    ids.forEach(function (id) {
+      var p = porId[id];
+      l.push("• " + p.nombre + ": " + cantidad(p, pedido[id]) + (p.precio ? " (≈ " + plata(subtotal(id)) + ")" : ""));
+    });
+    if (total()) l.push("", "Total estimado: " + plata(total()) + " (lista " + M.lista + ")");
     var extra = [];
     if (datos.nombre) extra.push("Nombre: " + datos.nombre);
     if (datos.zona) extra.push("Barrio o localidad: " + datos.zona);
     if (datos.dia) extra.push("Día de entrega: " + datos.dia);
     if (datos.nota) extra.push("Aclaraciones: " + datos.nota);
     if (extra.length) { l.push(""); l = l.concat(extra); }
-    l.push("", "¿Me confirman precio y disponibilidad? Gracias.");
+    l.push("", "¿Me confirman pesos, precio final y disponibilidad? Gracias.");
     return l.join("\n");
   }
   function linkWa(texto) { return "https://wa.me/" + M.whatsapp + "?text=" + encodeURIComponent(texto); }
@@ -215,9 +228,14 @@
     $("[data-vaciar]").hidden = ids.length === 0;
     $("[data-panel-lista]").innerHTML = ids.map(function (id) {
       var p = porId[id];
-      return '<li class="linea"><div class="linea__nombre">' + p.nombre + '</div>' + controlCantidad(p) +
+      return '<li class="linea"><div class="linea__nombre">' + p.nombre +
+        (p.precio ? ' <small>' + plata(p.precio) + porUnidad(p) + '</small>' : '') + '</div>' +
+        '<div class="linea__accion">' + controlCantidad(p) + '</div>' +
         '<button type="button" class="linea__quitar" data-quitar="' + id + '">Quitar</button></li>';
     }).join("");
+    var t = total();
+    $("[data-total]").hidden = !t;
+    $("[data-total-monto]").textContent = plata(t);
   }
   function actualizarEnvio() {
     var enviar = $("[data-enviar]");
@@ -237,7 +255,7 @@
     $$("[data-contador]").forEach(function (c) { c.textContent = n; c.hidden = n === 0; });
     $("[data-barra]").hidden = n === 0;
     document.body.classList.toggle("con-pedido", n > 0);
-    $("[data-resumen]").textContent = n === 1 ? "1 producto" : n + " productos";
+    $("[data-resumen]").textContent = (n === 1 ? "1 producto" : n + " productos") + (total() ? " · ≈ " + plata(total()) : "");
     pintarLista();
     pintarPanel();
     actualizarEnvio();
@@ -269,6 +287,7 @@
   var marcar = function () { cab.classList.toggle("con-borde", window.scrollY > 10); };
   window.addEventListener("scroll", marcar, { passive: true }); marcar();
   $("[data-anio]").textContent = new Date().getFullYear();
+  $$("[data-mes-lista]").forEach(function (el) { el.textContent = M.lista; });
 
   // los videos se pausan fuera de pantalla (ahorra batería en el celu)
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

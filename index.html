@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MOLDE · Carnes de especialidad</title>
-<meta name="description" content="Cortes de novillo y cerdo, achuras y todo para el asado, envasados al vacío. Armá tu pedido y mandalo por WhatsApp: elegís el día y te lo llevamos. Envíos a CABA y GBA.">
+<meta name="description" content="Cortes de novillo y cerdo, achuras y todo para el asado, envasados al vacío. Novillo de exportación del Frigorífico Urien Loza. Armá tu pedido y mandalo por WhatsApp: entrega en 24 a 48 h en CABA y Zona Norte.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MOLDE · Carnes de especialidad">
-<meta property="og:description" content="Armá tu pedido y mandalo por WhatsApp: elegís el día y te lo llevamos. Envíos a CABA y GBA.">
+<meta property="og:description" content="La carne que se exporta, ahora en tu mesa. Pedí por WhatsApp: entrega en 24 a 48 h en CABA y Zona Norte.">
 <meta property="og:image" content="https://felipe-123.github.io/molde-sitio/assets/img/og-molde.jpg">
 <meta name="robots" content="noindex, nofollow"><!-- versión de prueba: sacar al publicar en el dominio final -->
 <meta property="og:locale" content="es_AR">
@@ -24,7 +24,8 @@
   "name": "MOLDE",
   "description": "Carnes de especialidad. Cortes de novillo y cerdo, achuras y complementos para el asado, envasados al vacío, con entrega a domicilio.",
   "telephone": "+54 9 11 7063-3850",
-  "areaServed": ["Ciudad Autónoma de Buenos Aires", "Gran Buenos Aires"],
+  "areaServed": ["Ciudad Autónoma de Buenos Aires", "Zona Norte del Gran Buenos Aires"],
+  "paymentAccepted": "Efectivo, transferencia, Mercado Pago",
   "sameAs": ["https://www.instagram.com/molde.carnes/"]
 }
 </script>
@@ -39,6 +40,7 @@
       <img src="assets/img/logo-blanco.png" alt="MOLDE · Carnes de especialidad" width="900" height="345">
     </a>
     <nav class="cabecera__nav" aria-label="Secciones">
+      <a href="#origen">Origen</a>
       <a href="#cortes">La carta</a>
       <a href="#vacio">Al vacío</a>
       <a href="#como">Cómo pedir</a>
@@ -57,7 +59,8 @@
     <div class="hero__in">
       <div class="hero__texto">
         <h1 class="hero__titulo">Carnes de especialidad</h1>
-        <p class="hero__bajada">Armá tu pedido acá y mandalo por WhatsApp. Elegís el día y te lo llevamos, envasado al vacío.</p>
+        <p class="hero__slogan">La carne que se exporta, <em>ahora en tu mesa.</em></p>
+        <p class="hero__bajada">Armá tu pedido acá y mandalo por WhatsApp. Te lo llevamos en 24 a 48 h, envasado al vacío.</p>
         <div class="hero__acciones">
           <a class="boton boton--dorado" href="#cortes">Armar mi pedido</a>
           <a class="boton boton--linea" data-wa-simple href="https://wa.me/5491170633850" target="_blank" rel="noopener">
@@ -65,9 +68,9 @@
           </a>
         </div>
         <ul class="hero__datos">
-          <li><span class="rotulo rotulo--suelto">Al vacío</span>Conserva el jugo y el sabor</li>
-          <li><span class="rotulo rotulo--suelto">Vos elegís</span>El día de la entrega</li>
-          <li><span class="rotulo rotulo--suelto">Envíos</span>CABA y GBA</li>
+          <li><span class="rotulo rotulo--suelto">Origen</span>Frigorífico Urien Loza</li>
+          <li><span class="rotulo rotulo--suelto">Entrega en 24 a 48 h</span>Todo CABA y Zona Norte</li>
+          <li><span class="rotulo rotulo--suelto">Pagás con</span>Efectivo, transferencia y Mercado Pago</li>
         </ul>
       </div>
       <figure class="hero__video">
@@ -79,6 +82,34 @@
     </div>
   </section>
 
+  <!-- ORIGEN -->
+  <section class="seccion origen" id="origen" aria-labelledby="origen-titulo">
+    <div class="envoltura origen__in">
+      <div class="origen__texto">
+        <h2 id="origen-titulo">Frigorífico Urien Loza</h2>
+        <p class="origen__bajada">Trabajamos con novillo de exportación del Frigorífico Urien Loza: la misma carne que sale del país, ahora en tu mesa. Cada pieza llega envasada al vacío y con la etiqueta original del frigorífico.</p>
+      </div>
+      <figure class="origen__foto">
+        <img src="assets/img/origen-1600.webp" srcset="assets/img/origen-800.webp 800w, assets/img/origen-1600.webp 1600w" sizes="(min-width: 900px) 55vw, 100vw" alt="Bife angosto al vacío con la etiqueta original del Frigorífico Urien Loza, con registro SENASA, tropa y código QR" loading="lazy" width="1600" height="1067">
+        <figcaption>Bife angosto, con su etiqueta original</figcaption>
+      </figure>
+        <dl class="ficha ficha--tres">
+          <div>
+            <dt class="rotulo rotulo--suelto">Etiqueta original</dt>
+            <dd>Cada pieza conserva la etiqueta del frigorífico, tal como sale de planta.</dd>
+          </div>
+          <div>
+            <dt class="rotulo rotulo--suelto">Registro SENASA</dt>
+            <dd>Carne con registro SENASA, impreso en la etiqueta de cada pieza.</dd>
+          </div>
+          <div>
+            <dt class="rotulo rotulo--suelto">Tropa y QR</dt>
+            <dd>La etiqueta indica la tropa y trae un código QR: sabés de dónde viene lo que comés.</dd>
+          </div>
+        </dl>
+    </div>
+  </section>
+
   <!-- LA CARTA -->
   <section class="seccion carta" id="cortes" aria-labelledby="carta-titulo">
     <div class="envoltura">
@@ -86,7 +117,7 @@
         <div>
           <h2 id="carta-titulo">La carta</h2>
         </div>
-        <p class="seccion__bajada">Sumá lo que quieras al pedido. Los pesos son aproximados: por WhatsApp te confirmamos el peso de cada pieza, el precio y la disponibilidad.</p>
+        <p class="seccion__bajada">Precios de la lista de <span data-mes-lista>noviembre 2026</span>. Elegí la cantidad y te mostramos el total estimado. Los pesos son aproximados: por WhatsApp te confirmamos el peso de cada pieza, el precio y la disponibilidad.</p>
       </div>
 
       <div class="pestanas" role="tablist" aria-label="Categorías" data-pestanas></div>
@@ -139,11 +170,11 @@
           </li>
           <li>
             <span class="pasos__n">2</span>
-            <div><h3>Mandalo por WhatsApp</h3><p>Te llega armado al 11 7063 3850. Te confirmamos precio, pesos y disponibilidad.</p></div>
+            <div><h3>Mandalo por WhatsApp</h3><p>Te llega armado al 11 7063 3850. Te confirmamos pesos, precio final y disponibilidad. Pagás con efectivo, transferencia o Mercado Pago.</p></div>
           </li>
           <li>
             <span class="pasos__n">3</span>
-            <div><h3>Te lo llevamos</h3><p>Elegís el día y lo recibís en tu casa, envasado al vacío. Envíos a CABA y GBA.</p></div>
+            <div><h3>Te lo llevamos</h3><p>En 24 a 48 h lo recibís en tu casa, envasado al vacío. Entregamos en todo CABA y Zona Norte.</p></div>
           </li>
         </ol>
         <a class="boton boton--negro" href="#cortes">Empezar mi pedido</a>
@@ -211,14 +242,15 @@
   <div class="envoltura cierre__in">
     <img class="cierre__logo" src="assets/img/logo-dorado.png" alt="MOLDE · Carnes de especialidad" width="900" height="345" loading="lazy">
     <span class="filete" aria-hidden="true"></span>
-    <p class="cierre__cta">Escribinos, elegís el día y te lo llevamos.</p>
+    <p class="cierre__cta">La carne que se exporta, ahora en tu mesa.</p>
     <a class="cierre__wa" data-wa-simple href="https://wa.me/5491170633850" target="_blank" rel="noopener">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>11 7063 3850
     </a>
     <p class="cierre__pie">
       <a href="https://www.instagram.com/molde.carnes/" target="_blank" rel="noopener">@molde.carnes</a>
-      <span aria-hidden="true">·</span> Envíos a CABA y GBA
+      <span aria-hidden="true">·</span> Entrega en 24 a 48 h en todo CABA y Zona Norte
     </p>
+    <p class="cierre__pago">Pagás con efectivo, transferencia o Mercado Pago</p>
     <p class="cierre__legal">© <span data-anio>2026</span> MOLDE · Carnes de especialidad</p>
   </div>
 </footer>
@@ -267,10 +299,14 @@
   </div>
 
   <div class="panel__pie">
+    <div class="panel__total" data-total hidden>
+      <div class="panel__total-fila"><span class="rotulo rotulo--suelto">Total estimado</span><strong data-total-monto>$0</strong></div>
+      <p>Los pesos son aproximados: por WhatsApp te confirmamos el peso de cada pieza, el precio y la disponibilidad.</p>
+    </div>
     <a class="boton boton--wa" data-enviar href="https://wa.me/5491170633850" target="_blank" rel="noopener">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp
     </a>
-    <p class="panel__nota">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos.</p>
+    <p class="panel__nota">Se abre WhatsApp con el pedido escrito. Lo revisás y lo mandás vos. Pagás con efectivo, transferencia o Mercado Pago.</p>
     <button type="button" class="enlace enlace--chico" data-vaciar>Vaciar el pedido</button>
   </div>
 </aside>
